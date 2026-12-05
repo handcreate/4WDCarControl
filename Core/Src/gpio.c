@@ -54,23 +54,23 @@ void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(SPI1_NSS_GPIO_Port, SPI1_NSS_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, CC_IN2_Pin|CD_IN1_Pin|CD_IN2_Pin|CB_IN1_Pin
-                          |CB_IN2_Pin|CC_IN1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, SI_EN_Pin|CC_IN2_Pin|CD_IN1_Pin|CD_IN2_Pin
+                          |CB_IN1_Pin|CB_IN2_Pin|CC_IN1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, SI_EN_Pin|CA_IN1_Pin|CA_IN2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, CA_IN1_Pin|CA_IN2_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : SPI1_NSS_Pin SI_EN_Pin CA_IN1_Pin CA_IN2_Pin */
-  GPIO_InitStruct.Pin = SPI1_NSS_Pin|SI_EN_Pin|CA_IN1_Pin|CA_IN2_Pin;
+  /*Configure GPIO pins : SPI1_NSS_Pin CA_IN1_Pin CA_IN2_Pin */
+  GPIO_InitStruct.Pin = SPI1_NSS_Pin|CA_IN1_Pin|CA_IN2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : CC_IN2_Pin CD_IN1_Pin CD_IN2_Pin CB_IN1_Pin
-                           CB_IN2_Pin CC_IN1_Pin */
-  GPIO_InitStruct.Pin = CC_IN2_Pin|CD_IN1_Pin|CD_IN2_Pin|CB_IN1_Pin
-                          |CB_IN2_Pin|CC_IN1_Pin;
+  /*Configure GPIO pins : SI_EN_Pin CC_IN2_Pin CD_IN1_Pin CD_IN2_Pin
+                           CB_IN1_Pin CB_IN2_Pin CC_IN1_Pin */
+  GPIO_InitStruct.Pin = SI_EN_Pin|CC_IN2_Pin|CD_IN1_Pin|CD_IN2_Pin
+                          |CB_IN1_Pin|CB_IN2_Pin|CC_IN1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

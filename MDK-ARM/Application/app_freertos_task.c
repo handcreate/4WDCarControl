@@ -2,6 +2,7 @@
 #include "com_debug.h"
 #include "app_data_receive.h"
 #include "app_drive.h"
+#include "app_det_person.h"
 
 // 测试任务
 void test_task( void *args );
@@ -27,6 +28,14 @@ void driver_task( void *args );
 #define DRIVER_TASK_PERIOD 6
 TaskHandle_t driver_task_handle;
 
+// 人体检测任务
+void det_person_task( void *args );
+#define DET_PERSON_TASK_STACK_SIZE 128
+#define DET_PERSON_TASK_PRIORITY 4
+#define DET_PERSON_TASK_NAME "det_person_task"
+#define DET_PERSON_TASK_PERIOD 6
+TaskHandle_t det_person_task_handle;
+
 void app_freertos_start(void)
 {
     // 创建测试任务
@@ -38,20 +47,28 @@ void app_freertos_start(void)
     //     &test_task_handle);
 
     // 创建通讯任务
-    xTaskCreate(comm_task, 
-        COMM_TASK_NAME, 
-        COMM_TASK_STACK_SIZE, 
-        NULL, 
-        COMM_TASK_PRIORITY, 
-        &comm_task_handle);
+    // xTaskCreate(comm_task, 
+    //     COMM_TASK_NAME, 
+    //     COMM_TASK_STACK_SIZE, 
+    //     NULL, 
+    //     COMM_TASK_PRIORITY, 
+    //     &comm_task_handle);
 
     // 创建电机驱动任务
-    xTaskCreate(driver_task,
-        DRIVER_TASK_NAME,
-        DRIVER_TASK_STACK_SIZE,
+    // xTaskCreate(driver_task,
+    //     DRIVER_TASK_NAME,
+    //     DRIVER_TASK_STACK_SIZE,
+    //     NULL,
+    //     DRIVER_TASK_PRIORITY,
+    //     &driver_task_handle);
+    
+    // 创建人体检测任务
+    xTaskCreate(det_person_task,
+        DET_PERSON_TASK_NAME,
+        DET_PERSON_TASK_STACK_SIZE,
         NULL,
-        DRIVER_TASK_PRIORITY,
-        &driver_task_handle);
+        DET_PERSON_TASK_PRIORITY,
+        &det_person_task_handle);
 
     vTaskStartScheduler();
 }
@@ -101,5 +118,25 @@ void driver_task(void *args)
         app_drive_run();
 
         vTaskDelayUntil(&xLastWakeTime, DRIVER_TASK_PERIOD);
+    }
+}
+
+void det_person_task(void *args)
+{
+    app_det_person_init();
+    for (;;)
+    {
+        /*
+         * 等待 IDLE、DMA 半传输或 DMA 传输完成通知
+         */
+        ulTaskNotifyTake(
+            pdTRUE,
+            portMAX_DELAY
+        );
+
+        /*
+         * 读取并处理 DMA 新接收的数据
+         */
+        app_det_person_process_data();
     }
 }

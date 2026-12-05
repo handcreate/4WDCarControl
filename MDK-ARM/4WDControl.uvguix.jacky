@@ -101,10 +101,10 @@
         <yPos>-1</yPos>
       </MaxPosition>
       <NormalPosition>
-        <Top>50</Top>
-        <Left>66</Left>
-        <Right>1506</Right>
-        <Bottom>809</Bottom>
+        <Top>52</Top>
+        <Left>68</Left>
+        <Right>1508</Right>
+        <Bottom>811</Bottom>
       </NormalPosition>
     </WindowPosition>
     <MDIClientArea>
@@ -1865,9 +1865,9 @@
       <ActiveTab>0</ActiveTab>
       <Doc>
         <Name>../Core/Src/main.c</Name>
-        <ColumnNumber>18</ColumnNumber>
+        <ColumnNumber>16</ColumnNumber>
         <TopLine>25</TopLine>
-        <CurrentLine>26</CurrentLine>
+        <CurrentLine>27</CurrentLine>
         <Folding>1</Folding>
         <ContractedFolders></ContractedFolders>
         <PaneID>0</PaneID>
