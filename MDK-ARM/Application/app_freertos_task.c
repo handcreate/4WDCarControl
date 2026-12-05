@@ -30,7 +30,7 @@ TaskHandle_t driver_task_handle;
 
 // 人体检测任务
 void det_person_task( void *args );
-#define DET_PERSON_TASK_STACK_SIZE 128
+#define DET_PERSON_TASK_STACK_SIZE 256
 #define DET_PERSON_TASK_PRIORITY 4
 #define DET_PERSON_TASK_NAME "det_person_task"
 #define DET_PERSON_TASK_PERIOD 6
@@ -47,20 +47,20 @@ void app_freertos_start(void)
     //     &test_task_handle);
 
     // 创建通讯任务
-    // xTaskCreate(comm_task, 
-    //     COMM_TASK_NAME, 
-    //     COMM_TASK_STACK_SIZE, 
-    //     NULL, 
-    //     COMM_TASK_PRIORITY, 
-    //     &comm_task_handle);
+    xTaskCreate(comm_task, 
+        COMM_TASK_NAME, 
+        COMM_TASK_STACK_SIZE, 
+        NULL, 
+        COMM_TASK_PRIORITY, 
+        &comm_task_handle);
 
     // 创建电机驱动任务
-    // xTaskCreate(driver_task,
-    //     DRIVER_TASK_NAME,
-    //     DRIVER_TASK_STACK_SIZE,
-    //     NULL,
-    //     DRIVER_TASK_PRIORITY,
-    //     &driver_task_handle);
+    xTaskCreate(driver_task,
+        DRIVER_TASK_NAME,
+        DRIVER_TASK_STACK_SIZE,
+        NULL,
+        DRIVER_TASK_PRIORITY,
+        &driver_task_handle);
     
     // 创建人体检测任务
     xTaskCreate(det_person_task,

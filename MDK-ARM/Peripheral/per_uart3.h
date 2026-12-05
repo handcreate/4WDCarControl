@@ -20,6 +20,9 @@ void per_uart3_rx_event_from_isr(void);
  */
 void per_uart3_process_rx_data(void);
 
+/**
+ * @brief 接收数据回调
+ */
 void per_uart3_on_data(const uint8_t *data, size_t len);
 
 #endif //__PER_UART3_H__
