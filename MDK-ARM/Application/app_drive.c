@@ -4,6 +4,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "app_data_receive.h"
+#include "app_track.h"
 
 // 电机结构体
 MotorStruct front_left_motor = { 
@@ -54,16 +55,26 @@ void app_drive_init(void)
     per_motor_init(&front_right_motor);
     per_motor_init(&back_left_motor);
     per_motor_init(&back_right_motor);
+    app_track_reset();
 }
 
 void app_drive_run(void)
 {
-    // 如果遥控器没有连接，则停止
+    /* 遥控器断开时跟踪人体，接通后立刻丢掉跟踪状态 */
     if(remote_state != CONNECTED)
     {
-        app_drive_stop();
+        int16_t speed_left = 0;
+        int16_t speed_right = 0;
+
+        app_track_run(&speed_left, &speed_right);
+        per_motor_set_speed(&front_left_motor, speed_left);
+        per_motor_set_speed(&front_right_motor, speed_right);
+        per_motor_set_speed(&back_left_motor, speed_left);
+        per_motor_set_speed(&back_right_motor, speed_right);
         return;
     }
+
+    app_track_reset();
 
     // 计算4个电机的直行速度，使用遥控器的 pitch 数据，
     // 0~450为后退，450~550为停止，550~1000为前进

@@ -22,7 +22,7 @@ TaskHandle_t comm_task_handle;
 
 // 电机驱动任务
 void driver_task( void *args );
-#define DRIVER_TASK_STACK_SIZE 128
+#define DRIVER_TASK_STACK_SIZE 256
 #define DRIVER_TASK_PRIORITY 3
 #define DRIVER_TASK_NAME "driver_task"
 #define DRIVER_TASK_PERIOD 6

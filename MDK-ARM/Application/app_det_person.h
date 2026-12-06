@@ -38,4 +38,11 @@ void app_det_person_init(void);
 
 void app_det_person_process_data(void);
 
+/**
+ * @brief 拷贝最近一帧 CRC 通过的检测结果
+ * @param[out] out  可为 NULL，此时只返回序号
+ * @return 结果序号。0 表示还没有收到有效帧
+ */
+uint32_t app_det_person_copy_result(app_det_result_t *out);
+
 #endif

@@ -1084,6 +1084,16 @@
               <FileType>5</FileType>
               <FilePath>.\Application\app_det_person.h</FilePath>
             </File>
+            <File>
+              <FileName>app_track.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Application\app_track.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_track.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Application\app_track.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

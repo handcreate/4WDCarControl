@@ -78,7 +78,7 @@ static void det_parser_reset(void)
 
 static void det_publish(void)
 {
-    uint8_t i;
+    // uint8_t i;
 
     s_build.tick_ms = HAL_GetTick();
 
@@ -93,25 +93,25 @@ static void det_publish(void)
     s_result = s_build;
     taskEXIT_CRITICAL();
 
-    DEBUG_PRINTF("det seq=%u frame=%u count=%u v=%u t=%u\r\n",
-                 (unsigned)s_build.seq,
-                 (unsigned)s_build.frame_index,
-                 (unsigned)s_build.count,
-                 (unsigned)s_build.version,
-                 (unsigned)s_build.type);
+    // DEBUG_PRINTF("det seq=%u frame=%u count=%u v=%u t=%u\r\n",
+    //              (unsigned)s_build.seq,
+    //              (unsigned)s_build.frame_index,
+    //              (unsigned)s_build.count,
+    //              (unsigned)s_build.version,
+    //              (unsigned)s_build.type);
 
-    for (i = 0; i < s_build.count; i++)
-    {
-        const app_det_obj_t *obj = &s_build.objects[i];
-        DEBUG_PRINTF("  [%u] class=%u score=%u x1=%u y1=%u x2=%u y2=%u\r\n",
-                     (unsigned)i,
-                     (unsigned)obj->category,
-                     (unsigned)obj->score,
-                     (unsigned)obj->x1,
-                     (unsigned)obj->y1,
-                     (unsigned)obj->x2,
-                     (unsigned)obj->y2);
-    }
+    // for (i = 0; i < s_build.count; i++)
+    // {
+    //     const app_det_obj_t *obj = &s_build.objects[i];
+    //     DEBUG_PRINTF("  [%u] class=%u score=%u x1=%u y1=%u x2=%u y2=%u\r\n",
+    //                  (unsigned)i,
+    //                  (unsigned)obj->category,
+    //                  (unsigned)obj->score,
+    //                  (unsigned)obj->x1,
+    //                  (unsigned)obj->y1,
+    //                  (unsigned)obj->x2,
+    //                  (unsigned)obj->y2);
+    // }
 }
 
 static void det_parser_feed(uint8_t byte);
@@ -302,4 +302,19 @@ void app_det_person_init(void)
 void app_det_person_process_data(void)
 {
     per_uart3_process_rx_data();
+}
+
+uint32_t app_det_person_copy_result(app_det_result_t *out)
+{
+    uint32_t seq;
+
+    taskENTER_CRITICAL();
+    seq = s_result_seq;
+    if (out != NULL)
+    {
+        *out = s_result;
+    }
+    taskEXIT_CRITICAL();
+
+    return seq;
 }
